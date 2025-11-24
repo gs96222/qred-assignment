@@ -1,0 +1,348 @@
+ion-header {
+  ion-toolbar {
+    --padding-top: 0.5rem;
+    --padding-bottom: 0.5rem;
+  }
+}
+
+.logo,
+.menu {
+  background: #d9d9d9;
+  padding: 1rem 2rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  color: #666;
+}
+
+.dashboard-container {
+  padding: 1rem;
+  padding-top: 1rem;
+  max-width: 37.5rem;
+  margin: 0 auto;
+}
+
+.loading-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.company-selector {
+  background: #e8e8e8;
+  border-radius: 0;
+  margin-bottom: 1rem;
+
+  ion-item {
+    --background: transparent;
+    --padding-start: 1rem;
+    --padding-end: 1rem;
+    font-weight: 400;
+    color: #333;
+  }
+
+  ion-icon {
+    color: #333;
+  }
+}
+
+.card-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+  margin-top: 1.25rem;
+
+  &__invoice-badge {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e8e8e8;
+    padding: 0.5rem 1rem;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: #333;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    cursor: pointer;
+
+    span {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    ion-icon {
+      font-size: 1rem;
+      color: #333;
+    }
+  }
+
+  &__display {
+    margin-bottom: 0;
+    background: linear-gradient(135deg, #4A90E2 0%, #7EC8E3 100%);
+    position: relative;
+    min-height: 12.5rem;
+    padding: 0;
+    color: white;
+    box-shadow: none;
+    border-radius: 0.75rem;
+
+    &[data-variant="blue"] {
+      background: linear-gradient(135deg, #4A90E2 0%, #7EC8E3 100%);
+    }
+
+    &[data-variant="green"] {
+      background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+    }
+  }
+
+  &__image {
+    padding: 1.5rem;
+    padding-top: 3.75rem;
+    min-height: 12.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  &__brand {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 2rem;
+  }
+
+  &__company {
+    font-size: 0.875rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-bottom: auto;
+  }
+
+  &__number {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.125rem;
+    margin-top: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  &__network {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+
+  &__network-logo {
+    width: 3.125rem;
+    height: 2rem;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 0.25rem;
+    position: relative;
+
+    &[data-network="mastercard"] {
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        top: 0.25rem;
+      }
+
+      &::before {
+        background: #EB001B;
+        left: 0.375rem;
+      }
+
+      &::after {
+        background: #F79E1B;
+        right: 0.375rem;
+        opacity: 0.9;
+      }
+    }
+
+    &[data-network="visa"] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      font-weight: bold;
+      color: white;
+      background: #1A1F71;
+
+      &::after {
+        content: 'VISA';
+      }
+    }
+  }
+
+  &__chevron {
+    position: absolute;
+    top: 50%;
+    right: 1.5rem;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: white;
+    opacity: 0.9;
+  }
+}
+
+.spend-card {
+  margin-bottom: 1rem;
+  background: #e8e8e8;
+  border-radius: 0;
+
+  ion-card-header {
+    padding: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  ion-card-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+  }
+
+  ion-card-content {
+    padding: 1rem;
+    padding-top: 0;
+  }
+
+  &__info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem 0;
+
+    h2 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 400;
+    }
+
+    ion-icon {
+      position: absolute;
+      right: 0;
+      font-size: 1.25rem;
+    }
+  }
+
+  &__subtitle {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #666;
+    text-align: right;
+  }
+}
+
+.transactions-card {
+  margin-bottom: 1rem;
+  background: #e8e8e8;
+  border-radius: 0;
+
+  ion-card-header {
+    padding: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  ion-card-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+  }
+
+  ion-card-content {
+    padding: 0;
+  }
+
+  &__list {
+    background: #d9d9d9;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 0.0625rem solid rgba(0, 0, 0, 0.1);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__item-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__merchant {
+    font-size: 0.875rem;
+    color: #333;
+    font-weight: 500;
+  }
+
+  &__date {
+    font-size: 0.75rem;
+    color: #666;
+    font-weight: 400;
+  }
+
+  &__item-right {
+    display: flex;
+  }
+
+  &__amount {
+    font-size: 0.875rem;
+    color: #333;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  &__more-btn {
+    --border-width: 0.0625rem;
+    --border-color: #333;
+    --background: white;
+    --color: #333;
+    margin: 0;
+    text-transform: none;
+    font-weight: 400;
+    font-size: 0.875rem;
+    height: 3rem;
+    --border-radius: 0;
+
+    ion-icon {
+      margin-left: 0.5rem;
+    }
+  }
+}
+
+.action-buttons {
+  margin-bottom: 2rem;
+
+  ion-button {
+    margin-bottom: 0.75rem;
+    --border-radius: 0;
+    height: 3.5rem;
+    font-weight: 500;
+    text-transform: none;
+    font-size: 1rem;
+    --background: #1a1a1a;
+    --color: white;
+  }
+}

@@ -1,0 +1,119 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <div class="logo">Logo</div>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <div class="menu">Menu</div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (loading) {
+    <div class="loading-container">
+      <ion-spinner></ion-spinner>
+      <p>Loading dashboard...</p>
+    </div>
+  }
+
+  @if (error && !loading) {
+    <div class="error-container">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Error</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          {{ error }}
+        </ion-card-content>
+      </ion-card>
+    </div>
+  }
+
+  @if (dashboardData && !loading) {
+    <div class="dashboard-container">
+
+      <div class="company-selector">
+        <ion-item lines="none">
+          <ion-label>{{ dashboardData.company.name }}</ion-label>
+          <ion-icon name="chevron-down-outline" slot="end"></ion-icon>
+        </ion-item>
+      </div>
+
+      <div class="card-wrapper">
+        @if (dashboardData.invoiceDue) {
+          <div class="card-wrapper__invoice-badge" button>
+            <span>Invoice due</span>
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </div>
+        }
+
+        <ion-card class="card-wrapper__display" [attr.data-variant]="dashboardData.card.variant.toLowerCase()" button>
+          <div class="card-wrapper__image">
+            <div class="card-wrapper__brand">Virtual<br>Pro</div>
+            <div class="card-wrapper__company">{{ dashboardData.company.name }}</div>
+            <div class="card-wrapper__number">{{ dashboardData.card.maskedPan }}</div>
+            <div class="card-wrapper__network">
+              <div class="card-wrapper__network-logo" [attr.data-network]="dashboardData.card.network.toLowerCase()"></div>
+            </div>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="card-wrapper__chevron"></ion-icon>
+        </ion-card>
+    </div>
+
+    <ion-card class="spend-card">
+      <ion-card-header>
+        <ion-card-title>Remaining spend</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="spend-card__info">
+          <h2>{{ dashboardData.limit.formattedCurrentSpend }}/{{ dashboardData.limit.formattedLimit }}</h2>
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </div>
+        <p class="spend-card__subtitle">based on your set limit</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="transactions-card">
+      <ion-card-header>
+        <ion-card-title>Latest transactions</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="transactions-card__list">
+          @for (transaction of dashboardData.transactions; track transaction.merchantName) {
+            <div class="transactions-card__item">
+              <div class="transactions-card__item-left">
+                <div class="transactions-card__merchant">{{ transaction.merchantName }}</div>
+                <div class="transactions-card__date">{{ transaction.formattedDate }}</div>
+              </div>
+              <div class="transactions-card__item-right">
+                <div class="transactions-card__amount">{{ transaction.formattedAmount }}</div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <ion-button expand="block" fill="outline" class="transactions-card__more-btn">
+          {{ dashboardData.remainingCount }} more items in transaction view
+          <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="action-buttons">
+      @if (dashboardData.card.status === 'INACTIVE') {
+        <ion-button
+          expand="block"
+          color="dark">
+          Activate card
+        </ion-button>
+      }
+
+      <ion-button expand="block" color="dark">
+        Contact Qred's support
+      </ion-button>
+    </div>
+
+    </div>
+  }
+</ion-content>

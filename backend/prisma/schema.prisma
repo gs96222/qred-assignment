@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CardStatus {
+  ACTIVE
+  INACTIVE
+  FROZEN
+}
+
+enum TransactionStatus {
+  PENDING
+  SETTLED
+  DECLINED
+}
+
+enum InvoiceStatus {
+  PAID
+  DUE
+  OVERDUE
+}
+
+enum CardNetwork {
+  MASTERCARD
+  VISA
+}
+
+enum CardVariant {
+  GREEN
+  BLUE
+}
+
+model Company {
+  id        String   @id @default(uuid())
+  name      String
+  cards     Card[]
+  createdAt DateTime @default(now())
+
+  @@map("companies")
+}
+
+model Card {
+  id                 String        @id @default(uuid())
+  companyId          String
+  company            Company       @relation(fields: [companyId], references: [id])
+  maskedPan          String
+  expiryDate         String
+  network            CardNetwork   @default(MASTERCARD)
+  status             CardStatus    @default(ACTIVE)
+  variant            CardVariant   @default(BLUE)
+  limitAmount        Decimal       @db.Decimal(12, 2)
+  currentPeriodSpend Decimal       @default(0) @db.Decimal(12, 2)
+  currency           String        @default("SEK")
+  transactions       Transaction[]
+  invoices           Invoice[]
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([companyId])
+  @@map("cards")
+}
+
+model Transaction {
+  id           String            @id @default(uuid())
+  cardId       String
+  card         Card              @relation(fields: [cardId], references: [id])
+  merchantName String
+  merchantLogo String?
+  amount       Decimal           @db.Decimal(12, 2)
+  currency     String            @default("SEK")
+  status       TransactionStatus
+  date         DateTime          @default(now())
+  description  String?
+  invoiceId    String?
+  invoice      Invoice?          @relation(fields: [invoiceId], references: [id])
+
+  @@index([cardId, date(sort: Desc)])
+  @@index([invoiceId])
+  @@map("transactions")
+}
+
+model Invoice {
+  id           String        @id @default(uuid())
+  cardId       String
+  card         Card          @relation(fields: [cardId], references: [id])
+  amount       Decimal       @db.Decimal(12, 2)
+  periodStart  DateTime
+  periodEnd    DateTime
+  dueDate      DateTime
+  status       InvoiceStatus
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+
+  @@index([cardId, status])
+  @@map("invoices")
+}
